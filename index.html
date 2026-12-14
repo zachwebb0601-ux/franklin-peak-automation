@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Franklin Peak Automation | AI Workflow Automation for Small Businesses in El Paso, TX</title>
+<meta name="description" content="Franklin Peak Automation builds AI workflow automations for small businesses: lead follow-up, Google review requests, and appointment reminders, so you never miss a customer. El Paso, TX.">
+<meta name="theme-color" content="#0b1b33">
+<link rel="canonical" href="https://zachwebb0601-ux.github.io/franklin-peak-automation/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Franklin Peak Automation">
+<meta property="og:title" content="Franklin Peak Automation | AI Workflow Automation for Small Businesses">
+<meta property="og:description" content="Automate lead follow-up, reviews, and reminders so your small business never misses a customer. El Paso, TX.">
+<meta property="og:url" content="https://zachwebb0601-ux.github.io/franklin-peak-automation/">
+<meta property="og:image" content="https://zachwebb0601-ux.github.io/franklin-peak-automation/og-image.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Franklin Peak Automation: automate lead follow-up, reviews, and reminders">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Franklin Peak Automation | AI Workflow Automation for Small Businesses">
+<meta name="twitter:description" content="Automate lead follow-up, reviews, and reminders so your small business never misses a customer. El Paso, TX.">
+<meta name="twitter:image" content="https://zachwebb0601-ux.github.io/franklin-peak-automation/og-image.svg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{
+  --ink:#0b1b33; --ink-2:#13294b; --text:#1d2a3d; --muted:#55637a; --line:#e3e8f0;
+  --bg:#ffffff; --soft:#f5f7fb; --accent:#1f6feb; --accent-d:#1657c0; --teal:#0ea5a4;
+  --radius:16px; --shadow:0 10px 30px rgba(11,27,51,.08);
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font);color:var(--text);background:var(--bg);line-height:1.6;font-size:17px;overflow-x:hidden}
+img,svg{max-width:100%}
+a{color:var(--accent-d)}
+h1,h2,h3{color:var(--ink);line-height:1.15;letter-spacing:-.02em;margin:0 0 .6em}
+h1{font-size:clamp(2.1rem,5.4vw,3.6rem);font-weight:800}
+h2{font-size:clamp(1.7rem,3.6vw,2.4rem);font-weight:800}
+h3{font-size:1.25rem;font-weight:700}
+p{margin:0 0 1em}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;padding:8px 12px;z-index:100}
+.skip:focus{left:8px;top:8px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+
+/* Header */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:saturate(160%) blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:1.15rem;letter-spacing:-.02em;white-space:nowrap}
+.brand svg{width:34px;height:34px;flex:none}
+@media (max-width:400px){.brand{font-size:1.02rem;gap:8px}.brand svg{width:30px;height:30px}}
+.nav-links{display:none;list-style:none;margin:0;padding:0;gap:26px}
+.nav-links a{color:var(--text);text-decoration:none;font-weight:600;font-size:.97rem}
+.nav-links a:hover{color:var(--accent-d)}
+.menu-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer}
+.menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:20px;height:2px;background:var(--ink);position:relative;border-radius:2px}
+.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0}
+.menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
+.mobile-menu{display:none;border-top:1px solid var(--line);background:#fff}
+.mobile-menu.open{display:block}
+.mobile-menu ul{list-style:none;margin:0;padding:8px 0 16px}
+.mobile-menu a{display:block;padding:12px 0;color:var(--ink);text-decoration:none;font-weight:600}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:12px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:1rem;font-family:inherit;line-height:1.2;transition:background .15s,transform .15s,box-shadow .15s}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(31,111,235,.28)}
+.btn-primary:hover{background:var(--accent-d)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:#c9d3e3}
+.btn-ghost:hover{border-color:var(--ink)}
+.btn-light{background:#fff;color:var(--ink)}
+.btn-sm{padding:10px 16px;font-size:.95rem;border-radius:10px}
+.btn[disabled]{opacity:.7;cursor:progress}
+
+/* Hero */
+.hero{background:radial-gradient(1100px 500px at 85% -10%,rgba(14,165,164,.22),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(31,111,235,.35),transparent 60%),linear-gradient(160deg,var(--ink),var(--ink-2));color:#dbe4f2;padding:64px 0 72px;overflow:hidden}
+.hero h1{color:#fff}
+.hero h1 em{font-style:normal;color:#5eead4}
+.hero-grid{display:grid;gap:40px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5eead4;margin-bottom:18px}
+.eyebrow::before{content:"";width:22px;height:2px;background:#5eead4;border-radius:2px}
+.lead{font-size:1.12rem;max-width:36em}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero .btn-ghost{color:#fff;border-color:rgba(255,255,255,.35)}
+.hero .btn-ghost:hover{border-color:#fff}
+.hero-note{margin-top:18px;font-size:.95rem;color:#aebcd2}
+.flow-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:22px;backdrop-filter:blur(6px)}
+.flow-card h2{color:#fff;font-size:1rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:16px;font-weight:700}
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.flow li{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px 14px;color:#eef3fb;font-weight:600}
+.flow .n{flex:none;width:28px;height:28px;border-radius:8px;background:#5eead4;color:#062a2a;display:grid;place-items:center;font-size:.85rem;font-weight:800}
+
+/* Sections */
+section{scroll-margin-top:76px}
+.section{padding:72px 0}
+.section.alt{background:var(--soft)}
+.section-head{max-width:680px;margin-bottom:36px}
+.section-head .eyebrow{color:var(--teal)}
+.section-head .eyebrow::before{background:var(--teal)}
+.section-head p{color:var(--muted);font-size:1.08rem}
+
+/* Builds */
+.cards{display:grid;gap:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.card-top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.badge{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-d);background:#e8f0fe;border-radius:999px;padding:5px 10px}
+.card h3{margin:0 0 14px;font-size:1.3rem}
+.steps{display:flex;flex-direction:column;align-items:flex-start;gap:0;margin:0 0 18px;padding:0;list-style:none}
+.steps li{font-size:.88rem;font-weight:600;color:var(--ink);position:relative;padding:3px 0 3px 22px}
+.steps li::before{content:"";position:absolute;left:5px;top:11px;width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.steps li:not(:last-child)::before{box-shadow:0 0 0 0 transparent}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:8px;top:21px;bottom:-5px;width:2px;background:#cfeeed}
+.kv{margin:0 0 10px}
+.kv dt{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.kv dd{margin:0 0 12px}
+.card .demo-link{margin-top:auto;align-self:flex-start}
+.card .demo-link:hover{color:#fff}
+
+/* Tools */
+.tools{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;list-style:none;margin:0;padding:0}
+.tools li{font-weight:700;font-size:1.05rem;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 22px;box-shadow:0 4px 14px rgba(11,27,51,.05)}
+
+/* Steps */
+.how{display:grid;gap:20px;counter-reset:step;list-style:none;margin:0;padding:0}
+.how li{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;position:relative}
+.how li::before{counter-increment:step;content:counter(step);display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--ink);color:#fff;font-weight:800;margin-bottom:16px}
+.how h3{margin-bottom:6px}
+.how p{color:var(--muted);margin:0}
+
+/* Pricing */
+.pricing{display:grid;gap:22px;max-width:860px}
+.price{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow)}
+.price h3{margin-bottom:10px}
+.price .amount{font-size:2.2rem;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.1;margin-bottom:10px}
+.price .amount small{font-size:1rem;font-weight:600;color:var(--muted);letter-spacing:0}
+.price p{color:var(--muted);margin:0}
+
+/* Contact */
+.contact-grid{display:grid;gap:36px}
+.contact-copy p{color:var(--muted)}
+.contact-points{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.contact-points li{display:flex;gap:10px;align-items:flex-start;font-weight:600;color:var(--ink)}
+.contact-points li::before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border-radius:50%;background:#d6f5f3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%230b7a78' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+.contact-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow)}
+.contact-card p{color:var(--muted)}
+.contact-card .btn{margin-top:6px}
+.contact-email{margin:14px 0 0;font-weight:600;color:var(--ink);word-break:break-all}
+.field{margin-bottom:16px}
+label{display:block;font-weight:700;color:var(--ink);margin-bottom:6px;font-size:.95rem}
+input,textarea{width:100%;font:inherit;color:var(--text);padding:12px 14px;border:1.5px solid #c9d3e3;border-radius:10px;background:#fff}
+input:focus,textarea:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px rgba(31,111,235,.18)}
+textarea{min-height:130px;resize:vertical}
+.hp{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}
+.form-status{margin:14px 0 0;font-weight:600}
+.form-status.ok{color:#0b7a78}
+.form-status.err{color:#b42318}
+.contact-form .btn{width:100%}
+
+/* CTA band */
+.band{background:linear-gradient(135deg,var(--ink),#15366a);color:#dbe4f2;padding:56px 0;text-align:center}
+.band h2{color:#fff}
+.band p{max-width:560px;margin:0 auto 24px}
+
+/* Footer */
+.site-footer{background:#071326;color:#aebcd2;padding:36px 0 48px;font-size:.95rem}
+.foot{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+.site-footer a{color:#dbe4f2;text-decoration:none}
+.site-footer a:hover{text-decoration:underline}
+.foot ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px 20px;margin:0;padding:0}
+
+@media (min-width:760px){
+  .menu-btn{display:none}
+  .nav-links{display:flex}
+  .hero{padding:96px 0 104px}
+  .hero-grid{grid-template-columns:1.25fr .9fr}
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .how{grid-template-columns:repeat(3,1fr)}
+  .pricing{grid-template-columns:repeat(2,1fr)}
+  .contact-grid{grid-template-columns:.9fr 1.1fr;align-items:start}
+  .section{padding:96px 0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="./" aria-label="Franklin Peak Automation home">
+      <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="11" fill="#0b1b33"/><path d="M7 28l9-15 5 8 5-6 7 13" fill="none" stroke="#5eead4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 32h26" stroke="#1f6feb" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <span>Franklin Peak Automation</span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="#builds">Sample builds</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="#contact" style="display:none">Book a call</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <nav class="wrap" aria-label="Mobile">
+      <ul>
+        <li><a href="#builds">Sample builds</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">AI workflow automation &middot; El&nbsp;Paso,&nbsp;TX</p>
+        <h1 id="hero-title">Automate lead follow-up, reviews, and reminders so your business <em>never misses a customer</em>.</h1>
+        <p class="lead">Franklin Peak Automation builds simple, reliable automations for small businesses, so every new lead gets a fast reply, every happy customer gets asked for a review, and every appointment gets a reminder.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#contact">Book a free 15-minute call</a>
+          <a class="btn btn-ghost" href="#builds">See sample builds</a>
+        </div>
+              </div>
+      <div class="flow-card" aria-label="Example lead follow-up flow">
+        <h2>Example: new lead flow</h2>
+        <ol class="flow">
+          <li><span class="n" aria-hidden="true">1</span>New inquiry arrives from your form</li>
+          <li><span class="n" aria-hidden="true">2</span>AI sorts it and drafts a reply</li>
+          <li><span class="n" aria-hidden="true">3</span>Lead is logged in Google Sheets</li>
+          <li><span class="n" aria-hidden="true">4</span>Instant email goes to the lead</li>
+          <li><span class="n" aria-hidden="true">5</span>You get an SMS on urgent leads</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="builds" aria-labelledby="builds-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Sample builds</p>
+        <h2 id="builds-title">Three automations that keep customers from slipping away</h2>
+        <p>Each sample shows the problem it solves, how the workflow runs, and the tools it can be built with.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="card-top"><span class="badge">Sample build 01</span></div>
+          <h3>AI Lead Intake &amp; Instant Follow-Up</h3>
+          <ol class="steps" aria-label="Workflow steps">
+            <li>Form</li><li>AI triage + drafted reply</li><li>Google Sheets log</li><li>Instant email</li><li>Owner SMS on urgent leads</li>
+          </ol>
+          <dl class="kv">
+            <dt>Problem</dt>
+            <dd>New inquiries sit unanswered while you're busy with customers, and slow replies can cost you the job.</dd>
+            <dt>Solution</dt>
+            <dd>Each form submission is triaged by AI with a drafted reply, logged in Google Sheets, and answered with an instant email. When a lead is urgent, you get an SMS.</dd>
+            <dt>Tools</dt>
+            <dd>Make, Zapier, n8n, OpenAI, Google Sheets</dd>
+          </dl>
+          <a class="demo-link btn btn-primary btn-sm" href="demo.html">Try the live demo <span aria-hidden="true">&rarr;</span></a>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><span class="badge">Sample build 02</span></div>
+          <h3>Automated Google Review Requests</h3>
+          <ol class="steps" aria-label="Workflow steps">
+            <li>Job complete</li><li>Review request by text or email</li><li>Reminder</li><li>Unhappy feedback routed privately</li>
+          </ol>
+          <dl class="kv">
+            <dt>Problem</dt>
+            <dd>Happy customers rarely leave a Google review unless someone asks, and asking by hand is easy to forget.</dd>
+            <dt>Solution</dt>
+            <dd>When a job is complete, the customer automatically receives a review request by text or email, followed by a reminder. Unhappy feedback is routed privately to the owner instead.</dd>
+            <dt>Tools</dt>
+            <dd>Make, Zapier, n8n, OpenAI, Google Sheets</dd>
+          </dl>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><span class="badge">Sample build 03</span></div>
+          <h3>Appointment Reminders &amp; No-Show Reduction</h3>
+          <ol class="steps" aria-label="Workflow steps">
+            <li>Confirmation</li><li>24h reminder</li><li>2h reminder</li><li>Reschedule link</li><li>Owner daily summary</li>
+          </ol>
+          <dl class="kv">
+            <dt>Problem</dt>
+            <dd>Customers forget appointments, and empty slots mean lost time and revenue.</dd>
+            <dt>Solution</dt>
+            <dd>Customers get a confirmation plus reminders 24 hours and 2 hours before their appointment, with a link to reschedule. You get a daily summary of the day's appointments.</dd>
+            <dt>Tools</dt>
+            <dd>Make, Zapier, n8n, OpenAI, Google Sheets</dd>
+          </dl>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="tools" aria-labelledby="tools-title">
+    <div class="wrap" style="text-align:center">
+      <div class="section-head" style="margin-inline:auto">
+        <p class="eyebrow" style="justify-content:center">Tools</p>
+        <h2 id="tools-title">Built with proven automation platforms</h2>
+      </div>
+      <ul class="tools" aria-label="Tools used">
+        <li>Make</li><li>Zapier</li><li>n8n</li><li>OpenAI</li><li>Google Sheets</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">How it works</p>
+        <h2 id="how-title">From first call to a working automation in three steps</h2>
+      </div>
+      <ol class="how">
+        <li>
+          <h3>Free 15-minute call</h3>
+          <p>We talk through your business, where leads or customers slip through the cracks, and what you'd like to automate.</p>
+        </li>
+        <li>
+          <h3>Built in a few days</h3>
+          <p>Once we agree on what to automate, your workflow is built in a few days.</p>
+        </li>
+        <li>
+          <h3>Monitored monthly</h3>
+          <p>Your workflows are monitored every month so they keep running smoothly.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section alt" id="pricing" aria-labelledby="pricing-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Pricing</p>
+        <h2 id="pricing-title">Simple, straightforward pricing</h2>
+      </div>
+      <div class="pricing">
+        <div class="price">
+          <h3>Setup</h3>
+          <p class="amount"><small>from</small> $250</p>
+          <p>A one-time setup fee to design, build, and launch your automation.</p>
+        </div>
+        <div class="price">
+          <h3>Monthly care plan</h3>
+          <p class="amount"><small>from</small> $150</p>
+          <p>Ongoing monthly monitoring and care to keep your automations running.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact" aria-labelledby="contact-title">
+    <div class="wrap contact-grid">
+      <div class="contact-copy">
+        <p class="eyebrow" style="color:var(--teal)">Contact</p>
+        <h2 id="contact-title">Book a free 15-minute call</h2>
+        <p>Email us and tell us a little about your business and what you'd like to automate. We'll get back to you to set up your free call.</p>
+        <ul class="contact-points">
+          <li>Free 15-minute call</li>
+          <li>Based in El Paso, TX</li>
+          <li>Lead follow-up, reviews, and reminders</li>
+        </ul>
+      </div>
+      <div class="contact-card">
+        <h3>Send us an email</h3>
+        <p>In your email, please include your business name and what you'd like to automate, such as lead follow-up, review requests, or appointment reminders.</p>
+        <a class="btn btn-primary" href="mailto:zachwebb0601@outlook.com?subject=Automation%20inquiry">Email us</a>
+        <p class="contact-email">zachwebb0601@outlook.com</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <p style="margin:0">&copy; 2026 Franklin Peak Automation &middot; El Paso, TX</p>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="#builds">Sample builds</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Mobile menu
+  var btn=document.querySelector('.menu-btn'), menu=document.getElementById('mobile-menu');
+  if(btn&&menu){
+    btn.addEventListener('click',function(){
+      var open=menu.classList.toggle('open');
+      btn.setAttribute('aria-expanded',open?'true':'false');
+      btn.setAttribute('aria-label',open?'Close menu':'Open menu');
+    });
+    menu.addEventListener('click',function(e){
+      if(e.target.closest('a')){menu.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','Open menu');}
+    });
+  }
+  // Show header CTA on wider screens
+  var cta=document.querySelector('.nav-cta');
+  function sizeCta(){ if(cta) cta.style.display = window.matchMedia('(min-width:760px)').matches ? 'inline-flex' : 'none'; }
+  sizeCta(); window.addEventListener('resize',sizeCta);
+
+})();
+</script>
+</body>
+</html>

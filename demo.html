@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Demo: AI Lead Intake &amp; Instant Follow-Up | Franklin Peak Automation</title>
+<meta name="description" content="Interactive sample build from Franklin Peak Automation: see how a new inquiry is received, triaged by AI, logged to a CRM, and answered instantly. Simulated demo, no real messages are sent.">
+<meta name="theme-color" content="#0b1b33">
+<link rel="canonical" href="https://zachwebb0601-ux.github.io/franklin-peak-automation/demo.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Franklin Peak Automation">
+<meta property="og:title" content="Live Demo: AI Lead Intake &amp; Instant Follow-Up | Franklin Peak Automation">
+<meta property="og:description" content="Try a simulated lead intake workflow: form webhook, AI triage, CRM log, instant reply, and an owner SMS alert on urgent leads.">
+<meta property="og:url" content="https://zachwebb0601-ux.github.io/franklin-peak-automation/demo.html">
+<meta property="og:image" content="https://zachwebb0601-ux.github.io/franklin-peak-automation/og-image.svg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{
+  --ink:#0b1b33; --ink-2:#13294b; --text:#1d2a3d; --muted:#55637a; --line:#e3e8f0;
+  --bg:#ffffff; --soft:#f5f7fb; --accent:#1f6feb; --accent-d:#1657c0; --teal:#0ea5a4;
+  --radius:16px; --shadow:0 10px 30px rgba(11,27,51,.08);
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font);color:var(--text);background:var(--soft);line-height:1.6;font-size:17px;overflow-x:hidden}
+a{color:var(--accent-d)}
+h1,h2,h3{color:var(--ink);line-height:1.15;letter-spacing:-.02em;margin:0 0 .5em}
+h1{font-size:clamp(1.8rem,4.4vw,2.8rem);font-weight:800}
+h2{font-size:1.15rem;font-weight:700}
+p{margin:0 0 1em}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;padding:8px 12px;z-index:100}
+.skip:focus{left:8px;top:8px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+
+.site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:saturate(160%) blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:1.15rem;letter-spacing:-.02em;white-space:nowrap}
+.brand svg{width:34px;height:34px;flex:none}
+.back-link{font-weight:700;text-decoration:none;white-space:nowrap;font-size:.97rem}
+.back-link:hover{text-decoration:underline}
+@media (max-width:440px){.brand{font-size:1rem;gap:8px}.brand svg{width:30px;height:30px}.back-link{font-size:.9rem}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:12px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:1rem;font-family:inherit;line-height:1.2;transition:background .15s}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(31,111,235,.28)}
+.btn-primary:hover{background:var(--accent-d)}
+.btn-ghost{background:#fff;color:var(--ink);border-color:#c9d3e3}
+.btn-ghost:hover{border-color:var(--ink)}
+.btn[disabled]{opacity:.6;cursor:progress}
+
+.demo-hero{background:radial-gradient(900px 400px at 90% -20%,rgba(14,165,164,.22),transparent 60%),linear-gradient(160deg,var(--ink),var(--ink-2));color:#dbe4f2;padding:40px 0 44px}
+.demo-hero h1{color:#fff}
+.demo-hero p{max-width:44em;margin:0}
+.sim-label{display:inline-flex;align-items:center;gap:8px;background:#fef3c7;color:#7a4b00;border:1px solid #f6d88a;border-radius:999px;padding:7px 14px;font-weight:800;font-size:.9rem;margin-bottom:18px}
+.sim-label::before{content:"";width:9px;height:9px;border-radius:50%;background:#d97706;flex:none}
+.eyebrow{display:block;font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5eead4;margin-bottom:10px}
+
+main{padding:32px 0 56px}
+.layout{display:grid;gap:22px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.panel h2{display:flex;align-items:center;gap:10px}
+
+.samples{display:grid;gap:10px;margin:0 0 18px;padding:0;border:0}
+.samples legend{font-weight:700;color:var(--ink);margin-bottom:8px;padding:0}
+.sample{display:block;position:relative;cursor:pointer}
+.sample input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.sample .box{display:block;border:1.5px solid #c9d3e3;border-radius:12px;padding:12px 14px;background:#fff;transition:border-color .15s,background .15s}
+.sample .t{display:block;font-weight:700;color:var(--ink)}
+.sample .d{display:block;font-size:.9rem;color:var(--muted);margin-top:2px}
+.sample input:checked + .box{border-color:var(--accent);background:#eef4ff;box-shadow:0 0 0 2px rgba(31,111,235,.15)}
+.sample input:focus-visible + .box{outline:3px solid var(--teal);outline-offset:2px}
+label.lbl{display:block;font-weight:700;color:var(--ink);margin-bottom:6px;font-size:.95rem}
+.row2{display:grid;gap:12px;margin-bottom:14px}
+input[type=text],textarea{width:100%;font:inherit;color:var(--text);padding:11px 13px;border:1.5px solid #c9d3e3;border-radius:10px;background:#fff}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px rgba(31,111,235,.18)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.hint{margin:12px 0 0;font-size:.92rem;color:var(--muted);min-height:1.4em}
+.hint.err{color:#b42318;font-weight:600}
+
+.pipeline{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.pstep{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;transition:opacity .3s}
+.pstep.waiting{opacity:.55;box-shadow:none}
+.pstep-head{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid transparent}
+.pstep:not(.waiting) .pstep-head{border-bottom-color:var(--line)}
+.pstep .num{flex:none;width:32px;height:32px;border-radius:9px;background:#e3e8f0;color:var(--muted);display:grid;place-items:center;font-weight:800;font-size:.9rem}
+.pstep.running .num{background:#fef3c7;color:#7a4b00}
+.pstep.done .num{background:#d6f5f3;color:#0b7a78}
+.pstep h3{margin:0;font-size:1.05rem;flex:1}
+.pstep .state{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.pstep.running .state{color:#b45309}
+.pstep.done .state{color:#0b7a78}
+.pstep-body{padding:16px 18px;display:none}
+.pstep:not(.waiting) .pstep-body{display:block}
+.pstep.waiting .pstep-body{display:none}
+.placeholder{color:var(--muted);font-size:.95rem;margin:0}
+pre.payload{margin:0;background:#0b1b33;color:#dbe4f2;border-radius:10px;padding:14px;font-family:var(--mono);font-size:.82rem;line-height:1.5;overflow-x:auto;white-space:pre}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 12px;font-weight:700;font-size:.88rem;background:var(--soft);border:1px solid var(--line);color:var(--ink)}
+.chip.urgent{background:#fee4e2;border-color:#f6b8b3;color:#b42318}
+.chip.normal{background:#e8f0fe;border-color:#c5d8fb;color:#1657c0}
+.why{font-size:.92rem;color:var(--muted);margin:0 0 12px}
+.draft{border-left:4px solid var(--teal);background:#f3fbfa;border-radius:0 10px 10px 0;padding:12px 14px;white-space:pre-wrap;margin:0}
+.lbl-sm{display:block;font-size:.76rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:560px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--soft)}
+tr.new td{background:#f3fbfa;animation:flash 1.2s ease}
+@keyframes flash{from{background:#c9f0ee}to{background:#f3fbfa}}
+.tag{display:inline-block;border-radius:999px;padding:2px 9px;font-weight:700;font-size:.78rem}
+.tag.urgent{background:#fee4e2;color:#b42318}
+.tag.normal{background:#e8f0fe;color:#1657c0}
+.empty{color:var(--muted);font-size:.95rem;margin:0}
+.msg{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 12px;background:#fff}
+.msg .meta{font-size:.85rem;color:var(--muted);margin-bottom:6px}
+.msg .body{white-space:pre-wrap;margin:0}
+.sms{border:1px solid #f6b8b3;background:#fff5f4;border-radius:12px;padding:12px 14px;margin:0}
+.sms .meta{font-size:.85rem;color:#b42318;font-weight:700;margin-bottom:6px}
+.sms .body{margin:0}
+.nosms{margin:0;color:var(--muted);font-size:.95rem}
+.log-note{margin:8px 0 0;font-size:.85rem;color:var(--muted)}
+
+.crm{margin-top:22px}
+.crm-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.crm-head h2{margin:0}
+
+.site-footer{background:#071326;color:#aebcd2;padding:32px 0 40px;font-size:.95rem}
+.foot{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+.site-footer a{color:#dbe4f2;text-decoration:none}
+.site-footer a:hover{text-decoration:underline}
+
+@media (max-width:699px){
+  table{min-width:0;display:block}
+  thead{position:absolute;left:-10000px}
+  tbody{display:block}
+  tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px;background:#fff}
+  tbody tr.new{background:#f3fbfa}
+  td{display:block;border:0;padding:0;min-width:0;overflow-wrap:anywhere}
+  td::before{content:attr(data-label);display:block;font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  td.c-email{grid-column:1 / -1}
+  .c-time{white-space:nowrap}
+}
+@media (min-width:900px){
+  .layout{grid-template-columns:.9fr 1.1fr;align-items:start}
+  .input-panel{position:sticky;top:88px}
+  .row2{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="./" aria-label="Franklin Peak Automation home">
+      <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="11" fill="#0b1b33"/><path d="M7 28l9-15 5 8 5-6 7 13" fill="none" stroke="#5eead4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 32h26" stroke="#1f6feb" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <span>Franklin Peak Automation</span>
+    </a>
+    <a class="back-link" href="./">&larr; Back to home</a>
+  </div>
+</header>
+
+<section class="demo-hero">
+  <div class="wrap">
+    <span class="sim-label">Sample build &ndash; simulated, no real messages are sent</span>
+    <span class="eyebrow">Sample build 01</span>
+    <h1>AI Lead Intake &amp; Instant Follow-Up</h1>
+    <p>Pick a sample inquiry or type your own, then press Run to watch it move through the workflow: the form webhook arrives, AI triage classifies it and drafts a reply, the lead is logged to a CRM, and an instant reply goes out. Urgent leads also trigger an SMS alert to the owner.</p>
+  </div>
+</section>
+
+<main id="main">
+  <div class="wrap layout">
+    <section class="panel input-panel" aria-labelledby="input-title">
+      <h2 id="input-title">1. Choose or write an inquiry</h2>
+      <fieldset class="samples">
+        <legend class="hp" style="position:absolute;left:-10000px">Sample inquiries</legend>
+        <label class="sample"><input type="radio" name="sample" value="urgent" checked><span class="box"><span class="t">Urgent: AC is out</span><span class="d">"Our AC stopped working overnight and it's already 95 degrees inside. We have a baby at home. Can someone come out today?"</span></span></label>
+        <label class="sample"><input type="radio" name="sample" value="quote"><span class="box"><span class="t">Routine: quote request</span><span class="d">"Hi, I'd like a quote to replace the water heater at my house sometime next month. What would that cost?"</span></span></label>
+        <label class="sample"><input type="radio" name="sample" value="general"><span class="box"><span class="t">General question</span><span class="d">"Hello, do you service homes on the west side, and what are your business hours?"</span></span></label>
+        <label class="sample"><input type="radio" name="sample" value="custom"><span class="box"><span class="t">Write my own</span><span class="d">Type any inquiry in the message box below.</span></span></label>
+      </fieldset>
+
+      <div class="row2">
+        <div>
+          <label class="lbl" for="in-name">Name</label>
+          <input type="text" id="in-name" autocomplete="off">
+        </div>
+        <div>
+          <label class="lbl" for="in-email">Email</label>
+          <input type="text" id="in-email" autocomplete="off">
+        </div>
+      </div>
+      <div>
+        <label class="lbl" for="in-message">Message</label>
+        <textarea id="in-message"></textarea>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" type="button" id="run-btn">Run workflow</button>
+        <button class="btn btn-ghost" type="button" id="reset-btn">Reset demo</button>
+      </div>
+      <p class="hint" id="hint" role="status" aria-live="polite"></p>
+    </section>
+
+    <section aria-labelledby="pipeline-title">
+      <h2 id="pipeline-title" style="margin-bottom:14px">2. Watch the workflow run</h2>
+      <ol class="pipeline" id="pipeline">
+        <li class="pstep waiting" data-step="1">
+          <div class="pstep-head"><span class="num" aria-hidden="true">1</span><h3>Form webhook received</h3><span class="state">Waiting</span></div>
+          <div class="pstep-body"><pre class="payload" id="out-payload"></pre></div>
+        </li>
+        <li class="pstep waiting" data-step="2">
+          <div class="pstep-head"><span class="num" aria-hidden="true">2</span><h3>AI triage + drafted reply</h3><span class="state">Waiting</span></div>
+          <div class="pstep-body" id="out-triage"></div>
+        </li>
+        <li class="pstep waiting" data-step="3">
+          <div class="pstep-head"><span class="num" aria-hidden="true">3</span><h3>CRM log updated</h3><span class="state">Waiting</span></div>
+          <div class="pstep-body" id="out-crm"></div>
+        </li>
+        <li class="pstep waiting" data-step="4">
+          <div class="pstep-head"><span class="num" aria-hidden="true">4</span><h3>Instant reply sent</h3><span class="state">Waiting</span></div>
+          <div class="pstep-body" id="out-reply"></div>
+        </li>
+      </ol>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <section class="panel crm" aria-labelledby="crm-title">
+      <div class="crm-head">
+        <h2 id="crm-title">CRM log (this session)</h2>
+        <button class="btn btn-ghost" type="button" id="clear-log" style="padding:8px 14px;font-size:.92rem">Clear log</button>
+      </div>
+      <div id="crm-table"></div>
+      <p class="log-note">In a real build this log would be a Google Sheet or CRM. Here it is kept in your browser for this session only.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <p style="margin:0">&copy; 2026 Franklin Peak Automation &middot; El Paso, TX</p>
+    <a href="./">&larr; Back to home</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var SAMPLES={
+    urgent:{name:"Maria Lopez",email:"maria.lopez@example.com",message:"Our AC stopped working overnight and it's already 95 degrees inside. We have a baby at home. Can someone come out today?"},
+    quote:{name:"Daniel Ruiz",email:"daniel.ruiz@example.com",message:"Hi, I'd like a quote to replace the water heater at my house sometime next month. What would that cost?"},
+    general:{name:"Kim Tran",email:"kim.tran@example.com",message:"Hello, do you service homes on the west side, and what are your business hours?"}
+  };
+  var KEY="fpa-demo-crm";
+  var $=function(id){return document.getElementById(id);};
+  var nameEl=$("in-name"), emailEl=$("in-email"), msgEl=$("in-message"), runBtn=$("run-btn"), hint=$("hint");
+  var steps=[].slice.call(document.querySelectorAll(".pstep"));
+  var timers=[], runId=0;
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function loadLog(){try{return JSON.parse(sessionStorage.getItem(KEY)||"[]");}catch(e){return [];}}
+  function saveLog(l){try{sessionStorage.setItem(KEY,JSON.stringify(l));}catch(e){}}
+
+  // Simple keyword rules (simulated AI triage)
+  var URGENT=[/\burgent\b/,/\bemergency\b/,/\basap\b/,/right away/,/immediately/,/\btoday\b/,/stopped working/,/not working/,/\bbroke(n)?\b/,
+    /\bno (ac|a\/c|air|heat|heating|cooling|power|water|hot water)\b/,/(ac|a\/c|air conditioner|furnace|heater)( is| has)? (out|down|died)/,
+    /\bout\b.{0,12}\b(ac|a\/c)\b/,/leak(ing|s)?\b/,/flood/,/burst/,/smell(s|ing)? (of )?gas/,/gas smell/,/spark/];
+  var SERVICES=[
+    ["Heating & cooling",/\b(ac|a\/c)\b/,/air condition/,/\bhvac\b/,/furnace/,/\bheat(ing)?\b/,/(?<!water )\bheater\b/,/cooling/,/thermostat/],
+    ["Plumbing",/plumb/,/water heater/,/\bleak/,/\bdrain/,/\bpipe/,/toilet/,/faucet/,/sewer/,/clog/],
+    ["Electrical",/electric/,/outlet/,/breaker/,/wiring/,/\blights?\b/],
+    ["Roofing",/\broof/,/shingle/,/gutter/],
+    ["Cleaning",/clean/],
+    ["Quote request",/\bquote/,/estimate/,/how much/,/\bcost/,/pric(e|ing)/],
+    ["Scheduling",/appoint/,/schedul/,/\bbook/,/reschedul/]
+  ];
+  function triage(text){
+    var t=text.toLowerCase();
+    var hits=URGENT.filter(function(r){return r.test(t);}).map(function(r){var m=t.match(r);return m?m[0].trim():"";}).filter(Boolean);
+    var service="General inquiry";
+    for(var i=0;i<SERVICES.length;i++){
+      var row=SERVICES[i], found=false;
+      for(var j=1;j<row.length;j++){ if(row[j].test(t)){found=true;break;} }
+      if(found){service=row[0];break;}
+    }
+    return {urgent:hits.length>0, hits:hits, service:service};
+  }
+  function firstName(n){n=(n||"").trim();return n?n.split(/\s+/)[0]:"there";}
+  function draftReply(name,tr){
+    var hi="Hi "+firstName(name)+",\n\n";
+    if(tr.urgent) return hi+"Thanks for reaching out. We've flagged your request as urgent, and the owner has been alerted right away. Someone will contact you as soon as possible to confirm the next available time.\n\nIf this is a safety emergency, please call emergency services.\n\nThank you";
+    if(tr.service==="Quote request") return hi+"Thanks for your interest! We've received your quote request and will follow up shortly with pricing and availability. If you can share a few more details or photos, that helps us give you an accurate quote.\n\nThank you";
+    return hi+"Thanks for getting in touch! We've received your message and will get back to you shortly. If there's anything else you'd like us to know, just reply to this email.\n\nThank you";
+  }
+
+  function setState(i,state){
+    var s=steps[i];
+    s.classList.remove("waiting","running","done");
+    s.classList.add(state);
+    s.querySelector(".state").textContent = state==="waiting"?"Waiting":state==="running"?"Running\u2026":"Done";
+  }
+  function resetSteps(){steps.forEach(function(_,i){setState(i,"waiting");});}
+
+  function renderLog(highlightNewest){
+    var log=loadLog(), box=$("crm-table");
+    $("out-crm") && ($("out-crm").innerHTML = log.length ? tableHTML(log.slice(0,5), highlightNewest) + (log.length>5?'<p class="log-note">Showing the 5 most recent. The full log is below.</p>':'') : '<p class="empty">No leads logged yet.</p>');
+    box.innerHTML = log.length ? tableHTML(log, highlightNewest) : '<p class="empty">No leads logged yet. Run the workflow to add one.</p>';
+  }
+  function tableHTML(log,hl){
+    var rows=log.map(function(r,i){
+      var tag='<span class="tag '+(r.urgent?"urgent":"normal")+'">'+(r.urgent?"Urgent":"Normal")+'</span>';
+      return '<tr'+(hl&&i===0?' class="new"':'')+'><td data-label="Time" class="c-time">'+esc(r.time)+'</td><td data-label="Name">'+esc(r.name)+'</td><td data-label="Email" class="c-email">'+esc(r.email)+'</td><td data-label="Service">'+esc(r.service)+'</td><td data-label="Urgency">'+tag+'</td><td data-label="Status">'+esc(r.status)+'</td></tr>';
+    }).join("");
+    return '<div class="table-wrap"><table><thead><tr><th>Time</th><th>Name</th><th>Email</th><th>Service</th><th>Urgency</th><th>Status</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+  }
+
+  function fillSample(v){
+    if(SAMPLES[v]){nameEl.value=SAMPLES[v].name;emailEl.value=SAMPLES[v].email;msgEl.value=SAMPLES[v].message;}
+    else {nameEl.value="";emailEl.value="";msgEl.value="";msgEl.focus();}
+  }
+  document.querySelectorAll('input[name="sample"]').forEach(function(r){
+    r.addEventListener("change",function(){ if(r.checked){fillSample(r.value); hint.textContent=""; hint.className="hint";} });
+  });
+  msgEl.addEventListener("input",function(){
+    var sel=document.querySelector('input[name="sample"]:checked');
+    if(sel && sel.value!=="custom"){
+      var match=Object.keys(SAMPLES).some(function(k){return SAMPLES[k].message===msgEl.value;});
+      if(!match){document.querySelector('input[name="sample"][value="custom"]').checked=true;}
+    }
+  });
+
+  function now(){return new Date().toLocaleTimeString([], {hour:"numeric",minute:"2-digit",second:"2-digit"});}
+
+  function run(){
+    var message=msgEl.value.trim();
+    if(!message){hint.className="hint err";hint.textContent="Please choose a sample or type a message first.";msgEl.focus();return;}
+    var name=nameEl.value.trim()||"(no name given)";
+    var email=emailEl.value.trim()||"(no email given)";
+    hint.className="hint";hint.textContent="";
+    timers.forEach(clearTimeout); timers=[];
+    var myRun=++runId;
+    runBtn.disabled=true;
+    resetSteps();
+
+    var received=new Date();
+    var payload={event:"form.submitted",form:"Website contact form",received_at:received.toISOString(),fields:{name:name,email:email,message:message}};
+    var tr=triage(message);
+    var reply=draftReply(name,tr);
+    var gap=reduce?150:1100;
+
+    function later(fn,ms){timers.push(setTimeout(function(){if(myRun===runId) fn();},ms));}
+
+    // Step 1
+    setState(0,"running");
+    later(function(){
+      $("out-payload").textContent=JSON.stringify(payload,null,2);
+      setState(0,"done");
+      setState(1,"running");
+    },gap*0.6);
+
+    // Step 2
+    later(function(){
+      var why = tr.urgent ? "Matched urgent keyword"+(tr.hits.length>1?"s":"")+": "+tr.hits.map(function(h){return "\u201c"+h+"\u201d";}).join(", ") : "No urgent keywords found, so the lead is marked normal.";
+      $("out-triage").innerHTML=
+        '<div class="chips"><span class="chip '+(tr.urgent?"urgent":"normal")+'">Urgency: '+(tr.urgent?"Urgent":"Normal")+'</span><span class="chip">Service: '+esc(tr.service)+'</span></div>'+
+        '<p class="why">'+esc(why)+' Classified with keyword rules for this simulation.</p>'+
+        '<span class="lbl-sm">Drafted reply</span><p class="draft">'+esc(reply)+'</p>';
+      setState(1,"done");
+      setState(2,"running");
+    },gap*1.6);
+
+    // Step 3
+    later(function(){
+      var log=loadLog();
+      log.unshift({time:now(),name:name,email:email,service:tr.service,urgent:tr.urgent,status:tr.urgent?"Owner alerted":"Reply sent"});
+      saveLog(log);
+      setState(2,"done");
+      renderLog(true);
+      setState(3,"running");
+    },gap*2.6);
+
+    // Step 4
+    later(function(){
+      var html='<div class="msg"><div class="meta">Simulated email to <strong>'+esc(email)+'</strong></div><p class="body">'+esc(reply)+'</p></div>';
+      if(tr.urgent){
+        html+='<div class="sms" id="sms-alert"><div class="meta">Simulated SMS alert to owner</div><p class="body">Urgent lead: '+esc(name)+' ('+esc(tr.service)+'). "'+esc(message.length>120?message.slice(0,117)+"...":message)+'" Reply drafted and logged in the CRM.</p></div>';
+      } else {
+        html+='<p class="nosms" id="no-sms">Lead marked normal, so no owner SMS alert is sent.</p>';
+      }
+      $("out-reply").innerHTML=html;
+      setState(3,"done");
+      runBtn.disabled=false;
+      hint.textContent="Workflow complete. Try another inquiry to see how the triage changes.";
+    },gap*3.6);
+  }
+
+  runBtn.addEventListener("click",run);
+  $("reset-btn").addEventListener("click",function(){
+    timers.forEach(clearTimeout); timers=[]; runId++;
+    runBtn.disabled=false; resetSteps();
+    document.querySelector('input[name="sample"][value="urgent"]').checked=true;
+    fillSample("urgent"); hint.textContent=""; hint.className="hint";
+    renderLog(false);
+  });
+  $("clear-log").addEventListener("click",function(){saveLog([]);renderLog(false);});
+
+  fillSample("urgent");
+  renderLog(false);
+})();
+</script>
+</body>
+</html>
